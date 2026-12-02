@@ -3,7 +3,8 @@
 
 Writes the entry line (exactly, UTF-8, no trailing newline) to
 /output/entry.txt, reads it back and verifies the bytes match.
-Standard library only; deterministic.
+Standard library only; deterministic. The line is a single sentence
+that sells sunscreen as legal insurance for a vampire.
 """
 
 import os
@@ -11,13 +12,16 @@ import sys
 
 ENTRY = "The sun has killed every vampire it ever met and has never once been sued. One coat of SPF 50, and you'll be the first vampire in history with a lawyer — and a tan."
 
+MIN_LEN = 1
+MAX_LEN = 199
+
 OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    if not 1 <= len(ENTRY) <= 199:
+    if not MIN_LEN <= len(ENTRY) <= MAX_LEN:
         raise ValueError(
-            f"entry line must be 1-199 characters, got {len(ENTRY)}"
+            f"entry line must be {MIN_LEN}-{MAX_LEN} characters, got {len(ENTRY)}"
         )
 
     data = ENTRY.encode("utf-8")
